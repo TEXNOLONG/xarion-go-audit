@@ -1,44 +1,21 @@
-# go-audit
-simple audit log package for golang
+# XARION / Audit Log
 
+A compact Go package for recording and reading audit events. This repository is a maintained copy in the XARION collection. Contributor history and license notices are preserved.
 
-### add log
-```go
-    //init
-    // setup auditer
-	mysqlAuditer := mysql.NewMysqlAuditer(db)
-	audit.SetAuditer(mysqlAuditer)
-```
+## What it covers
 
-```go
-    //init event
-    event := &audit.Event{
-		Namespace: namespace,
-		TargetID:  targetid,
-		Actor:     actor,
-		Action:    action,
-	}
-    //save log
-	audit.Log(event)
-```
+- Record an action with an actor, target, and namespace.
+- Query events by actor, action, namespace, and time range.
+- Use a MySQL storage implementation.
 
-### read log
-```go
-    //init option
-    Option := audit.NewReadLogOption()
-    //set custom option
-	Option.Action = "action"
-	Option.Actor = "actor"
-	Option.Namespace = "namespace"
-	Option.Skip = 0
-	Option.PerPage = 20
-    starttime := time.Date(2017, 10, 10, 0, 0, 0, 0, time.Local)
-	Option.StartTime = &starttime
-	endtime := time.Date(2017, 10, 17, 0, 0, 0, 0, time.Local)
-	Option.EndTime = &endtime
-	result, _ := audit.ReadLog(Option)
-	for _, row := range result {
-		fmt.Println("%v", row)
-	}
+## Start here
 
-```
+The original usage examples and setup notes are available in [the project guide](docs/README.original.md).
+
+## Project status
+
+The code is preserved as published. Any XARION-specific changes will be documented here when they are made and verified.
+
+## License
+
+See [LICENSE](LICENSE). Existing copyright and contributor records remain with the project.
